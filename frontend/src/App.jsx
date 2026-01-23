@@ -1,16 +1,13 @@
-import React from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import Home from "./Pages/Home";
-
+import React from 'react';
+import Templates from './pages/Templates';
+import Analyzed from './pages/Analyzed';
 function App() {
   return (
-    <Router>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        {/* You can simply add more routes here for your other pages */}
-      </Routes>
-    </Router>
-  );
+  <>  
+    <Templates />;
+    <Analyzed />
+  </>
+  )
 }
 
 export default App;

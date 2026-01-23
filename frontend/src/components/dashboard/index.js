@@ -3,4 +3,6 @@ export { default as StatsCard } from './StatsCard';
 export { default as FeatureList } from './FeatureList';
 export { default as TimelineItem } from './TimelineItem';
 export { default as ArchitectureCard } from './ArchitectureCard';
-// Add other dashboard component exports here
+export { default as TemplateCard } from './TemplateCard';
+export { default as ProposeCard } from './ProposeCard';
+export { default as FilterChips } from './FilterChips';
