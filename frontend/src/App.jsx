@@ -1,13 +1,16 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./Pages/Home";
+import About from "./Pages/AboutPage";
+import Feature from "./Pages/Features";
 
 function App() {
   return (
     <Router>
       <Routes>
         <Route path="/" element={<Home />} />
-        {/* You can simply add more routes here for your other pages */}
+        <Route path="/features" element={<Feature />} />
+        <Route path="/about" element={<About />} />
       </Routes>
     </Router>
   );
