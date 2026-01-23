@@ -1,4 +1,4 @@
-**🧠 Smart Hackathon Mentor Agent**
+🧠 Smart Hackathon Mentor Agent
 
 An AI-powered mentor that guides hackathon teams from idea to demo using real-time reasoning, RAG, and agent orchestration.
 
@@ -149,47 +149,47 @@ uvicorn main:app --reload
 
 🎬 Demo & How It Works
 
-The Smart Hackathon Mentor Agent guides teams from idea to demo in real time. Here’s the step-by-step process:
+The Smart Hackathon Mentor Agent guides teams from idea to demo in real time.
 
 1️⃣ Idea Intake
 
-Teams submit their hackathon idea.
+Teams submit their hackathon idea
 
-The agent extracts goals, users, tech stack, and constraints.
+The agent extracts goals, users, tech stack, and constraints
 
-Example visual: form or chat interface showing idea input.
+Example visual: form or chat interface showing idea input
 
 2️⃣ Clarification & Analysis
 
-The agent asks smart questions to clarify the idea.
+The agent asks clarifying questions
 
-Feasibility and scope risks are analyzed instantly.
+Feasibility and scope risks are analyzed instantly
 
-Example visual: question prompts appearing in the UI.
+Example visual: question prompts appearing in the UI
 
 3️⃣ MVP & Architecture Generation
 
-Large or complex ideas are converted into achievable MVPs.
+Large or complex ideas are converted into achievable MVPs
 
-The agent recommends a demo-focused architecture.
+The agent recommends a demo-focused architecture
 
-Example visual: diagram of simplified system architecture.
+Example visual: diagram of simplified system architecture
 
 4️⃣ Planning & Timelines
 
-Step-by-step build plans are created based on team skills.
+Step-by-step build plans created based on team skills
 
-Time-boxed tasks help ensure demo completion.
+Time-boxed tasks ensure demo completion
 
-Example visual: timeline or Kanban board of tasks.
+Example visual: timeline or Kanban board of tasks
 
 5️⃣ Pitch & Demo Support
 
-Generates ready-to-use pitch and demo scripts.
+Generates ready-to-use pitch and demo scripts
 
-Helps teams rehearse for judges.
+Helps teams rehearse for judges
 
-Example visual: sample pitch screen or generated script.
+Example visual: sample pitch screen or generated script
 
 📝 Contributing
 
@@ -218,4 +218,3 @@ Code review & merge
 Release from develop → main
 
 Commit Types: feat, fix, docs, refactor, test, chore
-
