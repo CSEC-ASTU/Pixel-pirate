@@ -1,1 +1,17 @@
+/* src/index.css */
 @import "tailwindcss";
+
+/* Optional: Add base styles */
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* Test if Tailwind is working */
+.test-tailwind {
+  @apply bg-red-500 text-white p-4 rounded-lg;
+}
