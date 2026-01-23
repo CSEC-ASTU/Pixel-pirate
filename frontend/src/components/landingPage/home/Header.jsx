@@ -15,9 +15,10 @@ export default function Header() {
       </div>
       
       <nav className="flex items-center gap-10 text-base font-semibold text-slate-400">
-        <a href="#" className="hover:text-white transition-all hover:scale-105">Features</a>
-        <a href="#" className="hover:text-white transition-all hover:scale-105">Templates</a>
-        <a href="#" className="hover:text-white transition-all hover:scale-105">Docs</a>
+        <a href="/features" className="hover:text-white transition-all hover:scale-105">Features</a>
+        <a href="/templates" className="hover:text-white transition-all hover:scale-105">Templates</a>
+        <a href="/docs" className="hover:text-white transition-all hover:scale-105">Docs</a>
+        <a href="/about" className="hover:text-white transition-all hover:scale-105">About</a>
         {/* Larger Button */}
         <button className="bg-blue-600 hover:bg-blue-500 px-8 py-3 rounded-xl text-white font-bold transition-all shadow-lg shadow-blue-600/20 active:scale-95">
           Login
