@@ -1,12 +1,12 @@
 import React from 'react';
-import Header from '../components/Header';
+import Header from '../components/landingPage/home/Header';
 import Hero from '../components/landingPage/home/Hero';
 import Footer from '../components/landingPage/home/Footer';
 
 export default function Home() {
   return (
     /* Main Layout: Background color and centering */
-    <div className="relative min-h-screen w-full bg-[#050508] text-slate-200 selection:bg-blue-500/30 overflow-x-hidden flex flex-col items-center">
+    <div className="relative min-h-screen w-full bg-[#030712] text-slate-200 selection:bg-blue-500/30 overflow-x-hidden flex flex-col items-center">
       
       {/* BACKGROUND EFFECTS LAYER */}
       <div className="fixed inset-0 pointer-events-none z-0">

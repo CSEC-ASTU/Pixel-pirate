@@ -7,7 +7,7 @@ export default function Header({ sessionCount, onOpenHistory, onNewSession }) {
         <div className="bg-blue-600 p-1.5 rounded-lg">
           <Sparkles className="w-4 h-4 text-white" />
         </div>
-        <span className="font-bold text-xs uppercase tracking-tight">Smart Mentor Agent</span>
+        <span className="font-bold text-xs text-white uppercase tracking-tight">Smart Mentor Agent</span>
       </div>
       
       <div className="flex gap-4">
