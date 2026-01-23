@@ -1,12 +1,13 @@
-﻿import os
-from datetime import datetime
-from typing import List
+﻿import sys
+import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
-from dotenv import load_dotenv
+from typing import List
+from datetime import datetime
 
-load_dotenv()
+# Add current directory to Python path to fix import issues
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 app = FastAPI(
     title="Smart Hackathon Mentor API",
@@ -14,57 +15,49 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# CORS configuration - Allows your React frontend to connect
+# CORS configuration
+# app.add_middleware block with this:
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"], # In production change to specific URL
+    allow_origins=["*"],  # Allows all origins during hackathon development
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["*"],  # Allows GET, POST, OPTIONS, etc.
+    allow_headers=["*"],  # Allows all headers
 )
 
-# --- MODELS ---
+# --- FALLBACK ENDPOINTS (If modular import fails) ---
 class ProjectIdea(BaseModel):
-    title: str
+    title: str = "New Session"
     description: str
     team_size: int = 1
     skills: List[str] = []
 
-# --- AGENT ENDPOINTS (The ones giving 404) ---
 @app.post("/api/v1/agent/analyze")
 async def analyze_idea(idea: ProjectIdea):
     return {
         "status": "success",
-        "timestamp": datetime.now().isoformat(),
         "analysis": {
-            "complexity": "medium",
-            "feasibility": "high",
-            "mvp_features": ["Core logic", "User interface", "Database sync"],
-            "tech_stack": ["React", "FastAPI", "MongoDB"]
+            "complexity": "Medium (Full Stack AI)",
+            "feasibility": "High",
+            "mvp_features": ["User auth", "Mentor Dashboard", "AI Analysis Engine"],
+            "tech_stack": ["React", "FastAPI", "Supabase"],
+            "technical_risk": 45,
+            "feasibility_score": 85
         }
     }
 
 @app.get("/api/v1/agent/test")
-async def agent_test():
-    return {"message": "Agent logic is successfully merged into main!"}
+async def test():
+    return {"message": "Agent endpoint working"}
 
-@app.get("/api/v1/agent/health")
-async def agent_health():
-    return {
-        "status": "healthy",
-        "service": "hackathon-mentor-agent",
-        "timestamp": datetime.now().isoformat()
-    }
-
-# --- ROOT ENDPOINTS ---
 @app.get("/")
 async def root():
     return {"message": "Smart Hackathon Mentor API is running!"}
 
 @app.get("/health")
 async def health():
-    return {"status": "healthy", "service": "main-server"}
+    return {"status": "healthy", "service": "hackathon-mentor"}
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host="127.0.0.1", port=8000)
