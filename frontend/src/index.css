@@ -15,3 +15,13 @@ body {
 .test-tailwind {
   @apply bg-red-500 text-white p-4 rounded-lg;
 }
+/* Add this at the bottom of your index.css */
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
+}
