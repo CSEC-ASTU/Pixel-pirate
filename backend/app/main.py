@@ -1,12 +1,8 @@
-﻿import os
-from datetime import datetime
-from typing import List
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
 from dotenv import load_dotenv
 
-load_dotenv()
+from app.api.v1.router import api_router
 
 app = FastAPI(
     title="Smart Hackathon Mentor API",
@@ -23,38 +19,9 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# --- MODELS ---
-class ProjectIdea(BaseModel):
-    title: str
-    description: str
-    team_size: int = 1
-    skills: List[str] = []
+load_dotenv()
 
-# --- AGENT ENDPOINTS (The ones giving 404) ---
-@app.post("/api/v1/agent/analyze")
-async def analyze_idea(idea: ProjectIdea):
-    return {
-        "status": "success",
-        "timestamp": datetime.now().isoformat(),
-        "analysis": {
-            "complexity": "medium",
-            "feasibility": "high",
-            "mvp_features": ["Core logic", "User interface", "Database sync"],
-            "tech_stack": ["React", "FastAPI", "MongoDB"]
-        }
-    }
-
-@app.get("/api/v1/agent/test")
-async def agent_test():
-    return {"message": "Agent logic is successfully merged into main!"}
-
-@app.get("/api/v1/agent/health")
-async def agent_health():
-    return {
-        "status": "healthy",
-        "service": "hackathon-mentor-agent",
-        "timestamp": datetime.now().isoformat()
-    }
+app.include_router(api_router, prefix="/api/v1")
 
 # --- ROOT ENDPOINTS ---
 @app.get("/")
