@@ -1,4 +1,4 @@
-🧠 Smart Hackathon Mentor Agent
+**🧠 Smart Hackathon Mentor Agent**
 
 An AI-powered mentor that guides hackathon teams from idea to demo using real-time reasoning, RAG, and agent orchestration.
 
@@ -218,3 +218,4 @@ Code review & merge
 Release from develop → main
 
 Commit Types: feat, fix, docs, refactor, test, chore
+
