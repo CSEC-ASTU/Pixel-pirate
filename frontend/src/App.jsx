@@ -1,11 +1,10 @@
 import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Home from "./pages/Home";
-import Dashboard from "./pages/Dashboard";
-import Feature from "./Pages/Features";
 import About from "./Pages/AboutPage";
-
-
+import Feature from "./Pages/Features";
+import Analyzed from "./pages/Analyzed";
+import Templates from "./pages/Templates";
 
 function App() {
   return (
@@ -14,15 +13,13 @@ function App() {
       <Router>
         <Routes>
           <Route path="/" element={<Home />} />
-        <Route path="/features" element={<Feature />} />
-                  <Route path="/about" element={<About />} />
-
-
-          <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/features" element={<Feature />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/analyzed" element={<Analyzed />} />
+          <Route path="/templates" element={<Templates />} />
         </Routes>
       </Router>
     </div>
-
   );
 }
 

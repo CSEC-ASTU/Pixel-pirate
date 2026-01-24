@@ -1,13 +1,19 @@
-﻿import sys
+import sys
 import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from typing import List
 from datetime import datetime
+from dotenv import load_dotenv
+
+from app.api.v1.router import api_router
 
 # Add current directory to Python path to fix import issues
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# Load environment variables
+load_dotenv()
 
 app = FastAPI(
     title="Smart Hackathon Mentor API",
@@ -16,7 +22,6 @@ app = FastAPI(
 )
 
 # CORS configuration
-# app.add_middleware block with this:
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],  # Allows all origins during hackathon development
@@ -24,6 +29,9 @@ app.add_middleware(
     allow_methods=["*"],  # Allows GET, POST, OPTIONS, etc.
     allow_headers=["*"],  # Allows all headers
 )
+
+# Include modular router from frontend-analyzed branch
+app.include_router(api_router, prefix="/api/v1")
 
 # --- FALLBACK ENDPOINTS (If modular import fails) ---
 class ProjectIdea(BaseModel):
@@ -50,6 +58,7 @@ async def analyze_idea(idea: ProjectIdea):
 async def test():
     return {"message": "Agent endpoint working"}
 
+# --- ROOT ENDPOINTS ---
 @app.get("/")
 async def root():
     return {"message": "Smart Hackathon Mentor API is running!"}
